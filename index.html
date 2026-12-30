@@ -1,13 +1,14 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dotface — Portrait QR studio</title><link rel="stylesheet" href="/style.css"></head>
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Dotface — Portrait QR studio</title><link rel="stylesheet" href="/style.css"></head>
 <body><header><strong><i></i>dotface</strong><span>● &nbsp; On-device only</span></header>
-<main><section><h1>Put a face <br>on your QR<span>.</span></h1><p>Blend a photo into your payment code. Your files stay on this device.</p>
+<main><section><h1>Put a face <br>on your QR<span>.</span></h1>
 <label><b>01</b><div>Choose a photo<small>Selfie or portrait</small></div><em>＋</em><input type=file accept="image/*" id=photo></label>
-<details hidden><summary>Crop photo</summary><div class="crop"><label>Zoom<input type=range id=zoom min=100 max=500 value=100></label><label>Left / right<input type=range id=x value=50></label><label>Up / down<input type=range id=y value=50></label></div></details><label><b>02</b><div>Add payment QR<small>Screenshot or image</small></div><em>＋</em><input type=file accept="image/*" id=code></label>
+<details hidden><summary>Adjust crop</summary><div class="crop"><label>Zoom<input type=range id=zoom min=100 max=500 value=100></label><label>Left / right<input type=range id=x value=50></label><label>Up / down<input type=range id=y value=50></label></div></details><label><b>02</b><div>Add payment QR<small>Screenshot or image</small></div><em>＋</em><input type=file accept="image/*" id=code></label>
 <div id=error role=alert></div>
 <nav><button aria-pressed=true>Dots</button><button>Glass</button><button>Mono</button></nav>
 <div class=row>Photo visibility <output>70%</output></div><input type=range aria-label="Photo visibility" value=70 id=blend>
 </section><article><div class=row><div id=tag>DEMO</div><span id=status role=status></span></div>
-<figure><canvas></canvas></figure><div id=hint>Move to tilt · Hold to reveal photo</div>
+<figure><canvas></canvas></figure>
 <div class=actions><button id=png disabled>↓ &nbsp; Save PNG</button><button id=web disabled>Interactive HTML</button></div>
-<footer>Add both images to export</footer></article></main><script type=module src="/main.js"></script></body></html>
+<footer>Test in your payment app before sharing.</footer></article></main><script type=module src="/main.js"></script></body></html>
+
 
