@@ -62,21 +62,22 @@ function draw(level,s=24){
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
   const X=(x+4)*24,Y=(y+4)*24,d=matrix.get(y,x),k=((y+4.5)*w+x+4.5)*s*4
   const l=(data[k]+2*data[k+1]+data[k+2])/4,m=d?l:255-l
-  const fixed=x===6||y===6||(x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8)
+  const fixed=(x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8)
   const color=d?['#14162b','#082449','#101010'][style]:'#fff'
   ctx.fillStyle=color
-  if(fixed||!level){ctx.fillRect(X,Y,s,s);continue}
-  if(m<85*level)continue
-  ctx.globalAlpha=.82*(1-level)+.06
-  ctx.fillRect(X,Y,s,s)
+  if(fixed||!level){ctx.fillRect(X,Y,24,24);continue}
+  if(m<83*level)continue
+  ctx.globalAlpha=.09+.91*(1-level)**2
+  ctx.fillRect(X,Y,24,24)
   ctx.globalAlpha=1
-  const r=12-6.6*level
+  ctx.globalAlpha=Math.min(1,1-.42*level+Math.max(0,m-83*level)/160)
+  const r=12-7*level
   if(style===1){
    const g=ctx.createLinearGradient(X,Y,X+20,Y+20)
    g.addColorStop(0,d?'#6be1ff':'#c7ecff');g.addColorStop(.36,color);g.addColorStop(1,d?'#091630':'#def')
    ctx.fillStyle=g
   }
-  ctx.beginPath();ctx.roundRect(X+12-r,Y+12-r,r*2,r*2,style===0?r:style===1?4:0);ctx.fill()
+  ctx.beginPath();ctx.roundRect(X+12-r,Y+12-r,r*2,r*2,style===2?0:Math.min(4,r));ctx.fill();ctx.globalAlpha=1
  }
  ctx.restore()
 }
@@ -98,12 +99,14 @@ async function verify(id,level){
  try{
   while(id===revision){
    draw(level)
-   const ok=await processFrames('check',[sample(canvas,420),sample(canvas,660)],payment)
+   const ok=await processFrames('check',[sample(canvas,300),sample(canvas,420),sample(canvas,660)],payment)
    if(id!==revision)return
    if(ok){
+    const reduced=level*100+.01<Number($('#blend').value)
+    $('#blend').value=Math.round(level*100)
     verified=true;$('#png').disabled=$('#web').disabled=false
     $('#status').textContent='✓ Scan checked'
-    $('output').textContent=Math.round(level*100)+'%'+(level*100+0.01<Number($('#blend').value)?' · scan limit':'')
+    $('output').textContent=Math.round(level*100)+'%'+(reduced?' · scan limit':'')
     return
    }
    if(!level)break
@@ -136,7 +139,7 @@ for(const input of document.querySelectorAll('input[type=file]'))input.onchange=
    const portrait=height>width*1.52
    if(initial===editing){
     if(face)crop(face,width,height)
-    else if(portrait)crop([height*.38,width*.5,width*.31],width,height)
+    else if(portrait)crop([height*.35,width*.52,width*.26],width,height)
    }
    label.textContent=initial!==editing?'Custom crop':face?'Face framed':portrait?'Portrait crop':'Center crop'
   }
@@ -175,6 +178,7 @@ $('#web').onclick=()=>{
 }
 document.querySelectorAll(".crop input").forEach(el=>el.oninput=()=>{editing++;schedule()})
 demo.decode().then(schedule)
+
 
 
 
