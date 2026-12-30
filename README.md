@@ -1,4 +1,4 @@
-﻿# Dotface QR
+﻿# DotQR
 
 A static Vite app for blending a portrait with a payment QR. Images are decoded and processed in the browser. No API keys are needed.
 

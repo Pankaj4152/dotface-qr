@@ -49,7 +49,7 @@ function crop([y,x,size],w,h){
 }
 
 function draw(level,s=24){
- if(last!==payment){matrix=QR.create(payment||'Dotface sample only',{errorCorrectionLevel:'M'}).modules;last=payment}
+ if(last!==payment){matrix=QR.create(payment||'DotQR sample only',{errorCorrectionLevel:'M'}).modules;last=payment}
  const n=matrix.size,w=(n+8)*s,p=photo||demo
  if(canvas.width!==w)canvas.width=canvas.height=w
  ctx.fillStyle='white';ctx.fillRect(0,0,w,w)
@@ -168,12 +168,12 @@ function tilt(card){
 tilt($('figure'))
 
 function save(url,name){
- const a=document.createElement('a');a.href=url;a.download='dotface.'+name;a.click()
+ const a=document.createElement('a');a.href=url;a.download='dotqr.'+name;a.click()
 }
 $('#png').onclick=()=>{if(verified)save(canvas.toDataURL(),'png')}
 $('#web').onclick=()=>{
  if(!verified)return
- const html='<meta name="viewport" content="width=device-width, initial-scale=1"><title>Dotface QR</title><body style="margin:0;background:#e8e4fa;display:grid;place-items:center;perspective:1000px;height:100svh"><img alt="Scan QR" draggable="false" style="width:min(92vw,88vh,620px);border-radius:6%;box-shadow:0 7px #ccc5de,0 24px 40px #32204a30;touch-action:none" src="'+canvas.toDataURL()+'"><script>('+tilt.toString()+')(document.querySelector("img"))</script>'
+ const html='<meta name="viewport" content="width=device-width, initial-scale=1"><title>DotQR</title><body style="margin:0;background:#e8e4fa;display:grid;place-items:center;perspective:1000px;height:100svh"><img alt="Scan QR" draggable="false" style="width:min(92vw,88vh,620px);border-radius:6%;box-shadow:0 7px #ccc5de,0 24px 40px #32204a30;touch-action:none" src="'+canvas.toDataURL()+'"><script>('+tilt.toString()+')(document.querySelector("img"))</script>'
  const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));save(url,'html');setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 document.querySelectorAll(".crop input").forEach(el=>el.oninput=()=>{editing++;schedule()})
